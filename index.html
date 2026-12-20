@@ -39,7 +39,7 @@ setTimeout(function(){if(!window.__bopReady){d.classList.remove('motion')}},2500
   --ease-out:cubic-bezier(.16,1,.3,1);
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:24px}
+html{-webkit-text-size-adjust:100%;overflow-x:clip;scroll-padding-top:24px}
 body{margin:0;background:var(--ink);color:var(--text);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:var(--blue-text);text-decoration:none;
   background-image:linear-gradient(currentColor,currentColor),linear-gradient(rgba(108,184,255,.38),rgba(108,184,255,.38));
@@ -418,6 +418,25 @@ h1 .zero{background:linear-gradient(100deg,#FFFFFF 0%,#9ED0FF 30%,#1A8CFF 50%,#9
   .navbar.scrolled .nav{height:68px}
 }
 
+/* v10 hero: two balanced columns */
+.hero{grid-template-columns:minmax(0,1fr) minmax(0,470px);column-gap:clamp(40px,5vw,80px);align-items:center;padding-top:clamp(24px,3.5vw,56px);padding-bottom:clamp(72px,8vw,120px)}
+.hero-copy{min-width:0}
+.hero h1{font-size:clamp(40px,4.85vw,72px);line-height:.98}
+.hero h1 .ln{white-space:nowrap}
+h1 .zero.z2{animation-delay:1.85s}
+.hero .lede{margin-top:clamp(22px,2.2vw,30px)}
+.hero .morph{margin-top:28px}
+.ledger-wrap{justify-self:end}
+.stmt{padding:20px 24px}
+.stmt .ledger>div{padding:11px 0;font-size:16px}
+.stmt .ledger .total,.stmt .ledger .ours{padding:14px 0}
+.stmt .ledger .total dd,.stmt .ledger .ours dd{font-size:32px}
+.chart{margin-top:8px;padding-top:14px}
+.chart svg{height:96px}
+.chart-labels{top:40px}
+@media (max-width:960px){.hero{grid-template-columns:minmax(0,1fr);row-gap:44px}.ledger-wrap{justify-self:stretch}}
+@media (max-width:520px){.hero h1{font-size:clamp(34px,10.4vw,56px)}.stmt{padding:18px 16px}.stmt .ledger .total dd,.stmt .ledger .ours dd{font-size:28px}}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
@@ -437,7 +456,8 @@ h1 .zero{background:linear-gradient(100deg,#FFFFFF 0%,#9ED0FF 30%,#1A8CFF 50%,#9
 
 <main id="top">
   <section class="shell hero" aria-labelledby="h1">
-    <h1 id="h1"><span class="ln">The World&#8217;s First</span> <span class="ln">$0 Commission Prop Firm</span></h1>
+    <div class="hero-copy">
+    <h1 id="h1"><span class="ln">The World&#8217;s First</span> <span class="ln">$0 Commission</span> <span class="ln">Prop Firm</span></h1>
     <div id="join">
       <p class="lede hero-in" style="--i:0"><strong>Stop paying $0.65 a contract to get funded.</strong> Plans start as low as $59.</p>
 
@@ -471,6 +491,7 @@ h1 .zero{background:linear-gradient(100deg,#FFFFFF 0%,#9ED0FF 30%,#1A8CFF 50%,#9
       </div>
     </div>
 
+  </div>
     <div class="ledger-wrap">
       <div class="stmt" id="stmt">
         <div class="stmt-glow" aria-hidden="true"></div>
@@ -614,7 +635,7 @@ h1 .zero{background:linear-gradient(100deg,#FFFFFF 0%,#9ED0FF 30%,#1A8CFF 50%,#9
     stmt.classList.add('pre-strike');chipV.textContent='$0.00';month.textContent='$0';
     $$('.rules').forEach(function(r){Array.prototype.forEach.call(r.querySelectorAll('svg'),function(s,k){s.style.setProperty('--i',k)})});
     /* $0 sheen in headline */
-    $$('#h1 .wi').forEach(function(w){if(w.textContent==='$0')w.classList.add('zero')});
+    $$('#h1 .wi').forEach(function(w){if(w.textContent==='$0')w.classList.add('zero');if(w.textContent==='Commission')w.classList.add('zero','z2')});
     $$('[data-rv]').forEach(function(c){Array.prototype.forEach.call(c.children,function(ch,k){ch.style.setProperty('--i',k)})});
 
     requestAnimationFrame(function(){requestAnimationFrame(function(){
