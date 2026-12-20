@@ -443,6 +443,63 @@ h1 .zero.z2{animation-delay:1.85s}
 .toast{position:fixed;left:50%;bottom:24px;z-index:70;transform:translate(-50%,20px);opacity:0;padding:12px 18px;border-radius:12px;background:#121826;box-shadow:inset 0 0 0 1px var(--rule-2),0 20px 40px -12px rgba(0,0,0,.8);font-size:15px;transition:opacity .3s,transform .4s var(--ease-out)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
+/* v12 how section */
+.how-head{max-width:720px}
+.eyebrow{margin:0 0 14px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-text)}
+.how-lede{margin:20px 0 0;font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:var(--muted);max-width:56ch}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tile{position:relative;display:grid;place-items:center;width:52px;height:52px;border-radius:14px;color:var(--blue-text);
+  background:linear-gradient(180deg,#141B2A,#0D121C);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 1px 0 rgba(255,255,255,.08),0 10px 24px -10px rgba(0,0,0,.8)}
+.flow{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:clamp(48px,6vw,72px)}
+.flow-line{position:absolute;left:26px;right:calc(25% - 26px);top:25px;height:2px;background:linear-gradient(90deg,#1E2638,#1E2638);border-radius:2px;overflow:hidden}
+.flow-line i{position:absolute;inset:0;background:linear-gradient(90deg,#1A8CFF,#6CB8FF 50%,#3DD68C);transform-origin:0 50%}
+.flow-line::after{content:"";position:absolute;top:-3px;width:60px;height:8px;border-radius:8px;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(108,184,255,0));animation:pulse-run 3.2s cubic-bezier(.45,.05,.25,1) infinite}
+@keyframes pulse-run{0%{left:-60px;opacity:0}10%{opacity:1}85%{opacity:1}100%{left:100%;opacity:0}}
+.node{position:relative;display:flex;flex-direction:column;gap:6px}
+.node .tile{margin-bottom:14px}
+.node b{font-size:18px;font-weight:600;letter-spacing:-.01em}
+.node span:not(.tile){font-size:15px;line-height:1.5;color:var(--muted);max-width:24ch}
+.node.cut .tile{color:#8A93A6}
+.node.cut .x{position:absolute;left:8px;right:8px;top:50%;height:2px;border-radius:2px;background:var(--loss);transform:rotate(-40deg);box-shadow:0 0 10px rgba(242,107,117,.6)}
+.node.win .tile{color:var(--gain);box-shadow:inset 0 0 0 1px rgba(61,214,140,.45),0 0 0 6px rgba(61,214,140,.08),0 0 32px rgba(61,214,140,.35)}
+.node.win b{color:var(--gain)}
+.earn{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:clamp(40px,5vw,56px);padding:18px 22px;border-radius:16px;
+  background:linear-gradient(90deg,rgba(26,140,255,.10),rgba(26,140,255,.02) 70%);box-shadow:inset 0 0 0 1px rgba(108,184,255,.18)}
+.earn-k{font-size:15px;color:var(--muted)}
+.earn-v{font-size:17px;color:var(--text)}.earn-v b{font-weight:600}
+.rules-h{margin:clamp(64px,8vw,96px) 0 0;font:650 clamp(24px,2.4vw,32px)/1.1 var(--sans);letter-spacing:-.03em}
+.rcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0 0;padding:0;list-style:none}
+.rcards li{position:relative;display:flex;flex-direction:column;gap:8px;padding:26px 24px 28px;border-radius:20px;
+  background:radial-gradient(120% 80% at 0% 0%,rgba(26,140,255,.08),transparent 55%),linear-gradient(180deg,#10151F,#0B0F17);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),inset 0 1px 0 rgba(255,255,255,.06),0 24px 48px -28px rgba(0,0,0,.9);
+  transition:transform .5s var(--ease-out),box-shadow .5s}
+.rcards li .tile{margin-bottom:12px;color:var(--gain)}
+.rcards b{font-size:18px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+.rcards span:not(.tile){font-size:15px;line-height:1.55;color:var(--muted)}
+@media (hover:hover){.rcards li:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px rgba(108,184,255,.25),inset 0 1px 0 rgba(255,255,255,.08),0 30px 60px -28px rgba(10,108,224,.55)}}
+/* motion */
+.motion .flow .node{opacity:0;transform:translate3d(0,16px,0)}
+.motion .flow.in .node{opacity:1;transform:none;transition:opacity .7s var(--ease),transform .8s var(--ease-out)}
+.motion .flow.in .node:nth-child(3){transition-delay:.35s}.motion .flow.in .node:nth-child(4){transition-delay:.7s}.motion .flow.in .node:nth-child(5){transition-delay:1.05s}
+.motion .flow .flow-line i{transform:scaleX(0)}
+.motion .flow.in .flow-line i{transform:scaleX(1);transition:transform 1.4s cubic-bezier(.45,.05,.25,1) .2s}
+.motion .flow .node.cut .x{transform:rotate(-40deg) scaleX(0)}
+.motion .flow.in .node.cut .x{transform:rotate(-40deg) scaleX(1);transition:transform .45s var(--ease) 1.1s}
+.motion .flow .node.win .tile{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.motion .flow.in .node.win .tile{box-shadow:inset 0 0 0 1px rgba(61,214,140,.45),0 0 0 6px rgba(61,214,140,.08),0 0 32px rgba(61,214,140,.35);transition:box-shadow .8s var(--ease) 1.5s}
+.motion .flow .flow-line::after{animation-delay:2s}
+@media (max-width:860px){
+  .flow{grid-template-columns:minmax(0,1fr);gap:28px}
+  .flow-line{left:25px;right:auto;top:26px;bottom:26px;width:2px;height:auto}
+  .flow-line i{transform-origin:50% 0}
+  .motion .flow .flow-line i{transform:scaleY(0)}.motion .flow.in .flow-line i{transform:scaleY(1)}
+  .flow-line::after{display:none}
+  .node{display:grid;grid-template-columns:52px 1fr;column-gap:18px;row-gap:4px}
+  .node .tile{grid-row:1/3;margin:0}
+  .node span:not(.tile){max-width:none}
+  .rcards{grid-template-columns:minmax(0,1fr)}
+}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
@@ -531,17 +588,28 @@ h1 .zero.z2{animation-delay:1.85s}
   <div class="tape" aria-label="Highlights"><div class="tape-track"><div class="tape-run"><span>$0 per-contract commissions</span><i aria-hidden="true"></i><span>Plans from $59</span><i aria-hidden="true"></i><span>Drawdown checked at the close</span><i aria-hidden="true"></i><span>Rules locked on open accounts</span><i aria-hidden="true"></i><span>Payouts by bank transfer</span><i aria-hidden="true"></i><span>Options only. Built for options traders</span><i aria-hidden="true"></i></div><div class="tape-run" aria-hidden="true"><span>$0 per-contract commissions</span><i aria-hidden="true"></i><span>Plans from $59</span><i aria-hidden="true"></i><span>Drawdown checked at the close</span><i aria-hidden="true"></i><span>Rules locked on open accounts</span><i aria-hidden="true"></i><span>Payouts by bank transfer</span><i aria-hidden="true"></i><span>Options only. Built for options traders</span><i aria-hidden="true"></i></div></div></div>
 
   <section class="shell sec how" aria-labelledby="how-h">
-    <div class="split">
-      <div data-rv>
-        <h2 id="how-h">How is <span class="grad">$0</span> possible?</h2>
-        <p>Your evaluation runs on a simulated account, so no broker charges us per trade. We earn from evaluation fees, not from your trading. Other props charge commission anyway. We don&#8217;t.</p>
-      </div>
-      <ul class="rules" data-rv>
-        <li><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path pathLength="1" d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Rules don&#8217;t change on an open account.</b><span>Changes are announced in advance and only apply to new accounts.</span></div></li>
-        <li><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path pathLength="1" d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Payouts by bank transfer.</b><span>After a quick identity check, once you&#8217;ve had five winning days.</span></div></li>
-        <li><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path pathLength="1" d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Losses are checked at the close.</b><span>Your drawdown is measured on your end-of-day balance, not tick by tick.</span></div></li>
-      </ul>
+    <div class="how-head" data-rv>
+      <p class="eyebrow">How it works</p>
+      <h2 id="how-h">How is <span class="grad">$0</span> possible?</h2>
+      <p class="how-lede">Your evaluation runs on a simulated account. There&#8217;s no broker in the middle charging us per contract, so we don&#8217;t charge you one either.</p>
     </div>
+
+    <div class="flow" id="flow" aria-label="Where your trade goes">
+      <div class="flow-line" aria-hidden="true"><i></i></div>
+      <div class="node"><span class="tile"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-5 4 4 7-8" /><path d="M15 8h5v5"/></svg></span><b>You place a trade</b><span>Any size, any strategy the rules allow</span></div>
+      <div class="node"><span class="tile"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 13l3-3 2 2 4-4"/></svg></span><b>Simulated account</b><span>Your evaluation never touches a live market</span></div>
+      <div class="node cut"><span class="tile"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg><i class="x" aria-hidden="true"></i></span><b>No broker fee</b><span>Nobody bills us per contract</span></div>
+      <div class="node win"><span class="tile"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.5l2.3 2.3 4.7-5"/></svg></span><b class="num">$0.00 commission</b><span>On every contract, every trade</span></div>
+    </div>
+
+    <div class="earn" data-rv><span class="earn-k">So how do we make money?</span><span class="earn-v">Evaluation and activation fees. <b>Never your trades.</b></span></div>
+
+    <h3 class="rules-h" data-rv>Rules you can count on</h3>
+    <ul class="rcards" data-rv>
+      <li><span class="tile"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><b>Rules don&#8217;t change on an open account</b><span>Changes are announced in advance and only apply to new accounts.</span></li>
+      <li><span class="tile"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg></span><b>Payouts by bank transfer</b><span>After a quick identity check, once you&#8217;ve had five winning days.</span></li>
+      <li><span class="tile"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></span><b>Losses checked at the close</b><span>Drawdown is measured on your end-of-day balance, not tick by tick.</span></li>
+    </ul>
   </section>
 </main>
 
@@ -695,6 +763,7 @@ h1 .zero.z2{animation-delay:1.85s}
       setTimeout(function(){chart.classList.add('draw');setTimeout(function(){tween(1500,function(p){month.textContent='$'+Math.round(2600*p).toLocaleString('en-US')})},150)},5*170+2300)};
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target;t.classList.add('in');io.unobserve(t);if(t.id==='ledger')playLedger()})},{threshold:.2,rootMargin:'0px 0px -8% 0px'});
     $$('[data-rv]').forEach(function(el){io.observe(el)});
+    var fl=$('#flow');if(fl)io.observe(fl);
     /* tilt + spotlight on the statement card */
     if(matchMedia('(hover:hover) and (pointer:fine)').matches){
       stmt.addEventListener('pointermove',function(e){var r=stmt.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
