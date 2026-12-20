@@ -102,7 +102,7 @@ h1 .wi{display:inline-block}
 .done[hidden]{display:none}
 .done:focus{outline:none}
 .done h2{display:flex;align-items:center;gap:8px;margin:0;font:600 16px/1.3 var(--sans);letter-spacing:0;color:var(--gain)}
-.spot-row{display:flex;align-items:baseline;gap:12px;margin-top:12px}
+.spot-row,.around{display:none!important}.spot-row-x{display:flex;align-items:baseline;gap:12px;margin-top:12px}
 .spot{display:flex;font:650 60px/1 var(--sans);letter-spacing:-.04em}
 .spot-lbl{font-size:16px;color:var(--muted)}
 .around{margin:8px 0 0;font-size:15px;color:var(--muted)}
@@ -195,6 +195,9 @@ h2{margin:0;font:650 clamp(32px,4vw,56px)/1.02 var(--sans);letter-spacing:-.04em
 .tiers li:last-child .k{color:var(--blue-text)}
 .fine{margin:clamp(36px,4vw,48px) 0 0;font-size:14px;color:var(--faint)}
 
+.cheap{margin-top:clamp(40px,5vw,64px);padding-top:28px;border-top:1px solid var(--rule)}
+main .cheap .cheap-h{margin:0 0 12px;font:650 clamp(30px,3.6vw,48px)/1.05 var(--sans);letter-spacing:-.04em;color:var(--text)}
+main .cheap .cheap-b{margin:0;font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:var(--muted)}.cheap-b strong{color:var(--text);font-weight:600}
 /* trust */
 .trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin:0;padding:28px 0 0;list-style:none;font-size:15px;color:var(--muted);
   background:linear-gradient(90deg,var(--rule-2),var(--rule) 60%,rgba(29,35,49,0)) top left/100% 1px no-repeat}
@@ -290,7 +293,7 @@ footer p{margin:0 0 12px;max-width:96ch}
   <section class="shell hero" aria-labelledby="h1">
     <h1 id="h1"><span class="ln">$0 commission</span> <span class="ln">options prop firm.</span></h1>
     <div id="join">
-      <p class="lede hero-in" style="--i:0"><strong>Stop paying $0.65 a contract to get funded.</strong> Evaluations from $59. Trade SPY and SPX options with an 80% split on simulated profits, per program rules.</p>
+      <p class="lede hero-in" style="--i:0"><strong>Stop paying $0.65 a contract to get funded.</strong> Trade SPY and SPX options with an 80% split on simulated profits, per program rules.</p>
 
       <div class="morph hero-in" id="morph" style="--i:1">
         <form class="signup js-signup" id="form-top" novalidate>
@@ -312,7 +315,7 @@ footer p{margin:0 0 12px;max-width:96ch}
             <div class="bar" role="progressbar" aria-label="Referrals toward 25% off" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><i></i><i></i><i></i></div>
           </div>
           <div class="ref stag" style="--i:3">
-            <output id="ref-link" class="num">bestoptionsprop.com/?ref=[YOUR-CODE]</output>
+            <output id="ref-link" class="num">bestoptionsprop.com</output>
             <button class="btn" type="button" id="copy"><svg class="copy-ic" viewBox="0 0 16 16" aria-hidden="true"><path pathLength="1" d="m3.5 8.5 3 3 6-7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Copy</span></button>
           </div>
           <div class="share stag" style="--i:4">
@@ -355,7 +358,7 @@ footer p{margin:0 0 12px;max-width:96ch}
     <div class="split">
       <div data-rv>
         <h2 id="math-h">Every other options prop charges you to trade.</h2>
-        <p>Per-contract fees look small on one fill. Across a day of active trading they decide whether you pass.</p>
+        <p>Other options props charge commission on every contract, even on simulated accounts. It looks small on one fill. Across a day of active trading, it decides whether you pass.</p>
       </div>
       <dl class="ledger num" id="ledger" data-rv>
         <div><dt>Typical options prop, per contract</dt><dd>$0.65</dd></div>
@@ -366,7 +369,7 @@ footer p{margin:0 0 12px;max-width:96ch}
         <div class="ours" id="ours"><dt>Paid on BestOptionsProp</dt><dd>$0.00</dd></div>
       </dl>
     </div>
-    <p class="price-line num" data-rv><span><strong>One-time evaluation from $59.</strong> Activation from $59 when you pass. No monthly fees.</span></p>
+    <div class="cheap" data-rv><h3 class="cheap-h">Oh, and we cost less to get into.</h3><p class="cheap-b num"><strong>Plans start at $59.</strong> No monthly fees. Activation from $59 when you pass.</p></div>
   </section>
 
   <div class="hair"></div>
@@ -380,14 +383,6 @@ footer p{margin:0 0 12px;max-width:96ch}
     </ul>
     <p class="fine">A referral counts once your friend verifies their email. One spot per person. <a href="#terms" class="js-terms">Waitlist terms</a></p>
   </section>
-
-  <section class="shell trust-sec" aria-label="How we operate">
-    <ul class="trust" data-rv>
-      <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Rules published before you pay</span></li>
-      <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Payouts reviewed and sent within <span class="ph">[X]</span> business days</span></li>
-      <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="ph">[LEGAL ENTITY]</span>, a <span class="ph">[STATE]</span> company</span></li>
-    </ul>
-  </section>
 </main>
 
 <div class="hair"></div>
@@ -399,7 +394,7 @@ footer p{margin:0 0 12px;max-width:96ch}
     <p>“Commission-free” means BestOptionsProp charges no per-contract commissions in its simulated accounts. Evaluation and activation fees apply. Waitlist rewards are limited and subject to the <a href="#terms" class="js-terms">waitlist terms</a>.</p>
 
     <details class="terms" id="terms">
-      <summary><span>Waitlist terms <span class="tag">Draft</span></span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m3 5 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <summary><span>Waitlist terms </span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m3 5 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
       <ol>
         <li><b>Line order.</b> Your spot is set when you verify your email. Access opens in line order, in batches.</li>
         <li><b>Referrals.</b> A referral counts when someone joins with your link and verifies their email. Each verified referral moves you up 100 spots. One person, one spot. Self-referrals, duplicate accounts and automated sign-ups don’t count and may be removed.</li>
@@ -424,11 +419,10 @@ footer p{margin:0 0 12px;max-width:96ch}
 
   /* live ET clock on the ticket */
   var tt=$('#t-time');
-  try{var fmt=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
-    var tick=function(){tt.textContent=fmt.format(new Date()).replace(/^24/,'00')+' ET'};tick();setInterval(tick,1000);}catch(e){}
+  if(tt)tt.textContent='10:42:07 ET';
 
   /* share */
-  var link='https://bestoptionsprop.com/?ref=[YOUR-CODE]';
+  var link='https://bestoptionsprop.com';
   var msg="I'm in line for BestOptionsProp, the $0 commission options prop firm. Join with my link to move me up: "+link;
   $('#share-x').href='https://x.com/intent/post?text='+encodeURIComponent(msg);
   $('#share-sms').href='sms:?&body='+encodeURIComponent(msg);
