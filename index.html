@@ -500,6 +500,16 @@ h1 .zero.z2{animation-delay:1.85s}
   .rcards{grid-template-columns:minmax(0,1fr)}
 }
 
+.how-head{max-width:860px}
+.how h2{font-size:clamp(34px,4.6vw,64px);line-height:1.02}
+.how h2 .hl{color:var(--loss)}
+.how-lede b{color:var(--text);font-weight:600}
+.was-fee{text-decoration:none;position:relative;color:var(--loss);margin-right:6px;font-weight:600}
+.was-fee::after{content:"";position:absolute;left:-2px;right:-2px;top:55%;height:2px;background:var(--loss);border-radius:2px}
+.motion .flow .was-fee::after{transform:scaleX(0);transform-origin:0 50%}
+.motion .flow.in .was-fee::after{transform:scaleX(1);transition:transform .45s var(--ease) 1.6s}
+.how .earn{margin-bottom:0}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
@@ -589,27 +599,21 @@ h1 .zero.z2{animation-delay:1.85s}
 
   <section class="shell sec how" aria-labelledby="how-h">
     <div class="how-head" data-rv>
-      <p class="eyebrow">How it works</p>
-      <h2 id="how-h">How is <span class="grad">$0</span> possible?</h2>
-      <p class="how-lede">Your evaluation runs on a simulated account. There&#8217;s no broker in the middle charging us per contract, so we don&#8217;t charge you one either.</p>
+      <p class="eyebrow">How is $0 possible?</p>
+      <h2 id="how-h">Other props charge you commission on trades that <span class="hl">never happen.</span></h2>
+      <p class="how-lede">Your evaluation is simulated. Simulated money, simulated fills. No order ever reaches a broker or an exchange, so nobody is paying a per-contract fee. <b>So why are you?</b></p>
     </div>
 
     <div class="flow" id="flow" aria-label="Where your trade goes">
       <div class="flow-line" aria-hidden="true"><i></i></div>
-      <div class="node"><span class="tile"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-5 4 4 7-8" /><path d="M15 8h5v5"/></svg></span><b>You place a trade</b><span>Any size, any strategy the rules allow</span></div>
-      <div class="node"><span class="tile"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 13l3-3 2 2 4-4"/></svg></span><b>Simulated account</b><span>Your evaluation never touches a live market</span></div>
-      <div class="node cut"><span class="tile"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg><i class="x" aria-hidden="true"></i></span><b>No broker fee</b><span>Nobody bills us per contract</span></div>
-      <div class="node win"><span class="tile"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.5l2.3 2.3 4.7-5"/></svg></span><b class="num">$0.00 commission</b><span>On every contract, every trade</span></div>
+      <div class="node"><span class="tile"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-5 4 4 7-8" /><path d="M15 8h5v5"/></svg></span><b>You place a trade</b><span>Same as you would anywhere</span></div>
+      <div class="node"><span class="tile"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 13l3-3 2 2 4-4"/></svg></span><b>It&#8217;s simulated</b><span>Fake money, simulated fills</span></div>
+      <div class="node cut"><span class="tile"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg><i class="x" aria-hidden="true"></i></span><b>No real order</b><span>Nothing reaches a broker or exchange. Nothing costs anything.</span></div>
+      <div class="node win"><span class="tile"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.5l2.3 2.3 4.7-5"/></svg></span><b class="num"><s class="was-fee">$0.65</s> $0.00</b><span>What other props charge you per contract vs. what we do</span></div>
     </div>
 
     <div class="earn" data-rv><span class="earn-k">So how do we make money?</span><span class="earn-v">Evaluation and activation fees. <b>Never your trades.</b></span></div>
 
-    <h3 class="rules-h" data-rv>Rules you can count on</h3>
-    <ul class="rcards" data-rv>
-      <li><span class="tile"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><b>Rules don&#8217;t change on an open account</b><span>Changes are announced in advance and only apply to new accounts.</span></li>
-      <li><span class="tile"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg></span><b>Payouts by bank transfer</b><span>After a quick identity check, once you&#8217;ve had five winning days.</span></li>
-      <li><span class="tile"><svg class="ico " viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></span><b>Losses checked at the close</b><span>Drawdown is measured on your end-of-day balance, not tick by tick.</span></li>
-    </ul>
   </section>
 </main>
 
