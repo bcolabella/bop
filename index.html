@@ -12,17 +12,17 @@
 <meta property="og:site_name" content="BestOptionsProp">
 <meta property="og:title" content="BestOptionsProp: $0 commission options prop firm">
 <meta property="og:description" content="Stop paying $0.65 a contract to get funded. Join the waitlist and move up by referring friends.">
-<meta property="og:image" content="https://bcolabella.github.io/bop/og.png">
+<meta property="og:image" content="https://bestoptionsprop.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="BestOptionsProp: $0 commission options prop firm. Join the waitlist.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="BestOptionsProp: $0 commission options prop firm">
 <meta name="twitter:description" content="Stop paying $0.65 a contract to get funded. Join the waitlist and move up by referring friends.">
-<meta name="twitter:image" content="https://bcolabella.github.io/bop/og.png">
+<meta name="twitter:image" content="https://bestoptionsprop.com/og.png">
 <script>
 (function(){var d=document.documentElement;d.classList.add('js');
-try{if(localStorage.getItem('bop_joined')==='1')d.classList.add('joined')}catch(e){}
+try{if(localStorage.getItem('bop_code'))d.classList.add('joined')}catch(e){}
 if(!window.matchMedia||!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('motion');
 setTimeout(function(){if(!window.__bopReady){d.classList.remove('motion')}},2500);}})();
 </script>
@@ -103,7 +103,7 @@ h1 .wi{display:inline-block}
 .done[hidden]{display:none}
 .done:focus{outline:none}
 .done h2{display:flex;align-items:center;gap:8px;margin:0;font:600 16px/1.3 var(--sans);letter-spacing:0;color:var(--gain)}
-.spot-row,.around{display:none!important}.spot-row-x{display:flex;align-items:baseline;gap:12px;margin-top:12px}
+.spot-row{display:flex;align-items:baseline;gap:12px;margin-top:12px}
 .spot{display:flex;font:650 60px/1 var(--sans);letter-spacing:-.04em}
 .spot-lbl{font-size:16px;color:var(--muted)}
 .around{margin:8px 0 0;font-size:15px;color:var(--muted)}
@@ -437,6 +437,12 @@ h1 .zero.z2{animation-delay:1.85s}
 @media (max-width:960px){.hero{grid-template-columns:minmax(0,1fr);row-gap:44px}.ledger-wrap{justify-self:stretch}}
 @media (max-width:520px){.hero h1{font-size:clamp(34px,10.4vw,56px)}.stmt{padding:18px 16px}.stmt .ledger .total dd,.stmt .ledger .ours dd{font-size:28px}}
 
+.around b{font-weight:600;color:var(--text)}
+.btn.busy{pointer-events:none;opacity:.85}
+.btn.busy::before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .7s linear infinite}
+.toast{position:fixed;left:50%;bottom:24px;z-index:70;transform:translate(-50%,20px);opacity:0;padding:12px 18px;border-radius:12px;background:#121826;box-shadow:inset 0 0 0 1px var(--rule-2),0 20px 40px -12px rgba(0,0,0,.8);font-size:15px;transition:opacity .3s,transform .4s var(--ease-out)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
@@ -474,10 +480,10 @@ h1 .zero.z2{animation-delay:1.85s}
 
         <div class="done" id="done" hidden tabindex="-1" aria-live="polite">
           <h2><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m5 8.2 2 2 4-4.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>You’re in.</h2>
-          <div class="spot-row"><div class="spot num" id="spot" aria-label="Your spot: #[POSITION]">#[POSITION]</div><span class="spot-lbl">in line</span></div>
-          <p class="around num stag" style="--i:0"><span class="nw"><span class="ph">[AHEAD]</span> ahead of you ·</span> <span class="nw"><span class="ph">[BEHIND]</span> behind you</span></p>
+          <div class="spot-row"><div class="spot num" id="spot">#&#8212;</div><span class="spot-lbl">in line</span></div>
+          <p class="around num stag" style="--i:0"><span class="nw"><b id="ahead">&#8212;</b> ahead of you &#183;</span> <span class="nw"><b id="behind">&#8212;</b> behind you</span></p>
           <p class="move stag" style="--i:1">Every friend who joins with your link puts you ahead of everyone with fewer referrals.</p>
-          <div class="prog stag" style="--i:2"><div class="prog-top"><span>More referrals, earlier access</span><span class="num">Your referrals: <b>0</b></span></div></div>
+          <div class="prog stag" style="--i:2"><div class="prog-top"><span>More referrals, earlier access</span><span class="num">Your referrals: <b id="refs">0</b></span></div></div>
           <div class="ref stag" style="--i:3">
             <output id="ref-link" class="num">bestoptionsprop.com</output>
             <button class="btn" type="button" id="copy"><svg class="copy-ic" viewBox="0 0 16 16" aria-hidden="true"><path pathLength="1" d="m3.5 8.5 3 3 6-7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Copy</span></button>
@@ -575,17 +581,39 @@ h1 .zero.z2{animation-delay:1.85s}
   var tt=$('#t-time')||document.createElement('div');
   if(tt)tt.textContent='10:42:07 ET';
 
+  /* backend */
+  var API='https://orjmvtcmddzxfhjztnbk.supabase.co/rest/v1/rpc/',KEY='sb_publishable_yjoTPSQ27ys_6JfQ196pTQ_Lfe6r1_t',SITE='https://bestoptionsprop.com';
+  function rpc(fn,body){return fetch(API+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw j;return j})})}
+  function store(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}
+  function read(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function toast(msg){var el=document.createElement('div');el.className='toast';el.textContent=msg;document.body.appendChild(el);requestAnimationFrame(function(){el.classList.add('on')});setTimeout(function(){el.classList.remove('on');setTimeout(function(){el.remove()},500)},3600)}
+  var qs=new URLSearchParams(location.search);
+  if(qs.get('r')){store('bop_ref',qs.get('r').slice(0,12))}
+  if(qs.get('unsub')){rpc('waitlist_unsubscribe',{p_code:qs.get('unsub')}).then(function(){toast('You’ve been unsubscribed from waitlist emails.')}).catch(function(){})}
+  if(qs.get('r')||qs.get('unsub')){try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}}
+
   /* share */
-  var link='https://bestoptionsprop.com';
-  var msg="I'm in line for BestOptionsProp, the $0 commission options prop firm. Join with my link to move me up: "+link;
-  $('#share-x').href='https://x.com/intent/post?text='+encodeURIComponent(msg);
-  $('#share-sms').href='sms:?&body='+encodeURIComponent(msg);
+  var link=SITE,msg='';
+  function setShare(code){
+    link=SITE+'/?r='+code;
+    msg="I'm in line for BestOptionsProp, the first $0 commission options prop firm. Join with my link: "+link;
+    $('#ref-link').textContent=link.replace('https://','');
+    $('#share-x').href='https://x.com/intent/post?text='+encodeURIComponent(msg);
+    $('#share-sms').href='sms:?&body='+encodeURIComponent(msg);
+  }
+  function fmt(n){return Number(n||0).toLocaleString('en-US')}
+  function fill(s){
+    $('#spot').textContent='#'+fmt(s.position);$('#spot').setAttribute('aria-label','Your spot: '+fmt(s.position));
+    $('#ahead').textContent=fmt(s.position-1);$('#behind').textContent=fmt(Math.max(0,s.total-s.position));
+    $('#refs').textContent=fmt(s.referrals);setShare(s.code);
+  }
   function copyText(text){try{if(navigator.clipboard)return navigator.clipboard.writeText(text).catch(function(){})}catch(e){}return Promise.resolve()}
   var copyBtn=$('#copy');
   copyBtn.addEventListener('click',function(){copyText(link);var l=copyBtn.querySelector('span');copyBtn.classList.add('ok');l.textContent='Copied';
     clearTimeout(copyBtn._t);copyBtn._t=setTimeout(function(){copyBtn.classList.remove('ok');l.textContent='Copy'},2000)});
   var disc=$('#share-discord');
   disc.addEventListener('click',function(){copyText(msg);disc.textContent='Copied, paste it in Discord';clearTimeout(disc._t);disc._t=setTimeout(function(){disc.textContent='Copy for Discord'},2200)});
+  if(navigator.share){var ns=document.createElement('button');ns.type='button';ns.textContent='More…';ns.addEventListener('click',function(){navigator.share({text:msg}).catch(function(){})});$('.share').appendChild(ns)}
 
   /* waitlist terms links open the details */
   var terms=$('#terms');
@@ -597,22 +625,33 @@ h1 .zero.z2{animation-delay:1.85s}
   var form=$('#form-top'),done=$('#done'),morph=$('#morph'),spot=$('#spot'),nav=$('#nav-cta');
   function setNav(){nav.textContent='Your spot';nav.setAttribute('href','#done')}
   nav.addEventListener('click',function(e){if(!done.hidden){e.preventDefault();done.scrollIntoView({behavior:motion?'smooth':'auto',block:'center'});done.focus({preventScroll:true})}});
-  if(root.classList.contains('joined')){form.hidden=true;done.hidden=false;setNav()}
+  var saved=read('bop_code');
+  function showDone(){form.hidden=true;done.hidden=false;setNav()}
+  if(saved){showDone();rpc('waitlist_status',{p_code:saved}).then(function(s){if(s&&s.code)fill(s);else{store('bop_code',null);root.classList.remove('joined');form.hidden=false;done.hidden=true;nav.textContent='Get early access';nav.setAttribute('href','#join')}}).catch(function(){})}
   form.addEventListener('submit',function(e){
     e.preventDefault();
-    var input=form.querySelector('input'),note=$('#note');
+    var input=form.querySelector('input'),note=$('#note'),btn=form.querySelector('.btn');
     if(!input.checkValidity()||!input.value){note.textContent='Enter a valid email address, like you@email.com.';note.style.color='#F7A1A8';input.focus();return}
-    try{localStorage.setItem('bop_joined','1')}catch(err){}
-    var h0=morph.offsetHeight;
-    form.hidden=true;done.hidden=false;setNav();
-    if(motion){
-      var h1=morph.offsetHeight;
-      var txt=spot.textContent;spot.textContent='';
-      txt.split('').forEach(function(ch,i){var o=document.createElement('span');o.className='oc';o.setAttribute('aria-hidden','true');var s=document.createElement('span');s.textContent=ch;s.style.setProperty('--i',i);o.appendChild(s);spot.appendChild(o)});
-      done.classList.add('play');
-      if(morph.animate){morph.style.overflow='hidden';var a=morph.animate([{height:h0+'px'},{height:h1+'px'}],{duration:560,easing:'cubic-bezier(.2,.7,.1,1)'});a.onfinish=function(){morph.style.overflow=''}}
-    }
-    done.focus({preventScroll:true});
+    btn.classList.add('busy');
+    rpc('join_waitlist',{p_email:input.value,p_ref:read('bop_ref')}).then(function(s){
+      btn.classList.remove('busy');
+      store('bop_code',s.code);fill(s);
+      var h0=morph.offsetHeight;
+      showDone();
+      if(!s['new'])toast('You’re already on the list. Here’s your spot.');
+      if(motion){
+        var h1=morph.offsetHeight;
+        var txt=spot.textContent;spot.textContent='';
+        txt.split('').forEach(function(ch,i){var o=document.createElement('span');o.className='oc';o.setAttribute('aria-hidden','true');var sp=document.createElement('span');sp.textContent=ch;sp.style.setProperty('--i',i);o.appendChild(sp);spot.appendChild(o)});
+        done.classList.add('play');
+        if(morph.animate){morph.style.overflow='hidden';var a=morph.animate([{height:h0+'px'},{height:h1+'px'}],{duration:560,easing:'cubic-bezier(.2,.7,.1,1)'});a.onfinish=function(){morph.style.overflow=''}}
+      }
+      done.focus({preventScroll:true});
+    }).catch(function(err){
+      btn.classList.remove('busy');
+      var bad=err&&err.message==='invalid_email';
+      note.textContent=bad?'That email doesn’t look right. Check it and try again.':'Something went wrong on our end. Please try again.';note.style.color='#F7A1A8';
+    });
   });
 
   var bar=$('#scrollbar'),navbar=$('#navbar'),ticking=false;
