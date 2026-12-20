@@ -206,6 +206,13 @@ main .cheap .cheap-b{margin:0;font-size:clamp(17px,1.5vw,20px);line-height:1.5;c
 .tease{display:flex;align-items:center;gap:8px;margin:14px 0 0;font-size:15px;color:var(--text)}
 .tease-dot{width:7px;height:7px;border-radius:50%;background:var(--gain);box-shadow:0 0 0 4px rgba(61,214,140,.14);flex:none}
 .done:not([hidden])~.tease,.joined .tease{display:none}
+.rules{margin:0;padding:0;list-style:none;display:flex;flex-direction:column}
+.rules li{display:flex;gap:14px;align-items:flex-start;padding:22px 0;border-top:1px solid var(--rule)}
+.rules li:last-child{border-bottom:1px solid var(--rule)}
+.rules svg{flex:none;margin-top:2px;color:var(--gain)}
+.rules b{display:block;font-weight:600;font-size:18px;color:var(--text);letter-spacing:-.01em}
+.rules span{display:block;margin-top:4px;font-size:16px;line-height:1.5;color:var(--muted)}
+@media (max-width:960px){.split{grid-template-columns:minmax(0,1fr)}}
 /* trust */
 .trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin:0;padding:28px 0 0;list-style:none;font-size:15px;color:var(--muted);
   background:linear-gradient(90deg,var(--rule-2),var(--rule) 60%,rgba(29,35,49,0)) top left/100% 1px no-repeat}
@@ -342,6 +349,22 @@ footer p{margin:0 0 12px;max-width:96ch}
         <div class="total"><dt>Paid in fees, every day</dt><dd id="fees">$130.00</dd></div>
         <div class="ours" id="ours"><dt>Paid on BestOptionsProp</dt><dd>$0.00</dd></div>
       </dl>
+    </div>
+  </section>
+
+  <div class="hair"></div>
+
+  <section class="shell sec how" aria-labelledby="how-h">
+    <div class="split">
+      <div data-rv>
+        <h2 id="how-h">How is $0 possible?</h2>
+        <p>Your evaluation runs on a simulated account, so no broker charges us per trade. We earn from evaluation fees, not from your trading. Other props charge commission anyway. We don&#8217;t.</p>
+      </div>
+      <ul class="rules" data-rv>
+        <li><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Rules don&#8217;t change on an open account.</b><span>Changes are announced in advance and only apply to new accounts.</span></div></li>
+        <li><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Payouts by bank transfer or USDC.</b><span>After a quick identity check, once you&#8217;ve had five winning days.</span></div></li>
+        <li><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Losses are checked at the close.</b><span>Your drawdown is measured on your end-of-day balance, not tick by tick.</span></div></li>
+      </ul>
     </div>
   </section>
 </main>
